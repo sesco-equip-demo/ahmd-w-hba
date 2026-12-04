@@ -225,8 +225,8 @@ function pip(n){
     return '<circle cx="'+x+'" cy="'+y+'" r="4.2" fill="#7C2440"/>'; }).join('');
 }
 var LOOK={
-  a:{skin:'#E8B99B',kit:'#1C1C21',kit2:'#101014',stripe:'#F5F5F5',shoe:'#0C0C0F',hair:'#241C15'},
-  h:{skin:'#F0C6A8',kit:'#EFA9BB',kit2:'#D98BA1',stripe:'#FFF3F6',shoe:'#D98BA1',hair:'#EFA9BB'}
+  a:{skin:'#E8B99B',kit:'#2B3A67',kit2:'#1D2847',stripe:'#FFFFFF',shoe:'#1B1B22',hair:'#241C15'},
+  h:{skin:'#F0C6A8',kit:'#F3EEE6',kit2:'#DCD2C4',stripe:'#FFFFFF',shoe:'#E2D6C3',hijab:'#F4C6AC',hijab2:'#E8AE8F'}
 };
 function charPawn(p,x,y,can,walk,k){
   var C=colOf(p), L=LOOK[p], cid='pc'+p+k, s='', i, o;
@@ -261,14 +261,14 @@ function charPawn(p,x,y,can,walk,k){
     s+='<line x1="'+o+'" y1="-0.80" x2="'+(o+0.02)+'" y2="-0.46" stroke="'+L.stripe+'" stroke-width="0.018"/>';
     s+='<line x1="'+(-o)+'" y1="-0.80" x2="'+(-o-0.02)+'" y2="-0.46" stroke="'+L.stripe+'" stroke-width="0.018"/>';
   }
-  if(p==='h') s+='<circle cx="0" cy="-1.06" r="0.232" fill="'+L.kit+'" stroke="'+L.kit2+'" stroke-width="0.022"/>';
+  if(p==='h') s+='<circle cx="0" cy="-1.06" r="0.232" fill="'+L.hijab+'" stroke="'+L.hijab2+'" stroke-width="0.022"/>';
   else s+='<circle cx="0" cy="-1.06" r="0.21" fill="'+L.hair+'"/>';
   s+='<circle cx="0" cy="-1.06" r="0.195" fill="#FFFFFF"/>';
   s+='<image href="'+FACE[p]+'" x="-0.185" y="-1.245" width="0.37" height="0.37" clip-path="url(#'+cid+')" preserveAspectRatio="xMidYMid slice"/>';
   if(p==='h'){
-    s+='<path d="M-0.228 -1.05 A0.228 0.228 0 0 1 0.228 -1.05 L0.186 -1.05 A0.186 0.186 0 0 0 -0.186 -1.05 Z" fill="'+L.kit+'"/>';
-    s+='<path d="M-0.228 -1.04 Q-0.255 -0.82 -0.16 -0.74 L-0.05 -0.82 Q-0.178 -0.90 -0.186 -1.04 Z" fill="'+L.kit+'"/>';
-    s+='<path d="M0.228 -1.04 Q0.255 -0.82 0.16 -0.74 L0.05 -0.82 Q0.178 -0.90 0.186 -1.04 Z" fill="'+L.kit+'"/>';
+    s+='<path d="M-0.228 -1.05 A0.228 0.228 0 0 1 0.228 -1.05 L0.186 -1.05 A0.186 0.186 0 0 0 -0.186 -1.05 Z" fill="'+L.hijab+'"/>';
+    s+='<path d="M-0.228 -1.04 Q-0.255 -0.82 -0.16 -0.74 L-0.05 -0.82 Q-0.178 -0.90 -0.186 -1.04 Z" fill="'+L.hijab+'"/>';
+    s+='<path d="M0.228 -1.04 Q0.255 -0.82 0.16 -0.74 L0.05 -0.82 Q0.178 -0.90 0.186 -1.04 Z" fill="'+L.hijab+'"/>';
   }
   s+='<circle cx="0" cy="-1.06" r="0.195" fill="none" stroke="'+C.d+'" stroke-width="0.022"/>';
   s+='</g></g>';
