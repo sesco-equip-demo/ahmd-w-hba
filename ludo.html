@@ -264,7 +264,7 @@ function joinHTML(){
    '<div class="menu"><div class="code">'+(code||'')+'</div>'+
    '<button class="btn" id="mCopy">انسخ الكود</button>'+
    '<div class="small">'+(net&&net.ready?'متصل — مستنيين الطرف التاني':'بنتصل...')+'</div>'+
-   '<button class="btn alt" id="mStart">ابدأ اللعبة</button></div>';
+   (host?'<button class="btn alt" id="mStart">ابدأ اللعبة</button>':'<div class="small">مستنيين اللي عمل الغرفة يدوس «ابدأ اللعبة».</div>')+'</div>';
 }
 function gameHTML(){
   var turnTxt = G.win ? ('مبروك '+NAME[G.win]+'! كسب اللودو 🎉') : ('دور '+NAME[G.turn]+(mode==='online'&&G.turn!==me?' (مش دورك)':''));
