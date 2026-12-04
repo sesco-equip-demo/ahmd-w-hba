@@ -211,7 +211,8 @@ function hudHTML(){
 }
 function render(){
   var html='';
-  if(screen==='home'){ html=homeHTML(); }
+  if(screen==='who'){ html=whoHTML(); }
+  else if(screen==='home'){ html=homeHTML(); }
   else if(screen==='menu'){ html=menuHTML(); }
   else if(screen==='join'){ html=joinHTML(); }
   else { html=gameHTML(); }
@@ -234,6 +235,11 @@ function homeHTML(){
     '<button class="btn" id="mOnline">العبوا أونلاين — كل واحد على موبايله</button>'+
     '<button class="btn alt" id="mLocal">لعبة على تليفون واحد</button>'+
     '<div class="small">القواعد: تطلع التوكن بـ6، الزهر 6 يديك دور تاني، الوقوف على توكن الخصم يرجّعه، وأول واحد يوصّل 4 توكِنات يفوز.</div></div>';
+}
+function whoHTML(){
+  return '<div class="hero"><h1>انت مين؟</h1><div class="sub">اختار عشان نعرف دورك</div></div>'+
+    '<div class="menu"><button class="btn" id="mWhoH">أنا هبة</button>'+
+    '<button class="btn alt" id="mWhoA">أنا أحمد</button></div>';
 }
 function menuHTML(){
   return '<div class="hero"><h1>أونلاين</h1><div class="sub">اعمل كود وابعته، أو اكتب كود جالك</div></div>'+
@@ -261,6 +267,8 @@ function gameHTML(){
 }
 function bindMenu(){
   function on(id,fn){ var el=wrap.querySelector('#'+id); if(el) el.addEventListener('click',fn); }
+  on('mWhoH',function(){ me='h'; localStorage.setItem('ahwe.me','h'); screen='home'; render(); });
+  on('mWhoA',function(){ me='a'; localStorage.setItem('ahwe.me','a'); screen='home'; render(); });
   on('mOnline',function(){ mode='online'; screen='menu'; render(); });
   on('mLocal',function(){ mode='local'; code=null; G=blank(''); G.phase='play'; G.joined={a:true,h:true}; screen='game'; save(); render(); });
   on('mCreate',function(){ mode='online'; code=genCode(); G=blank(code); G.joined[me||'h']=true; connect(code); save(); screen='join'; render(); });
@@ -274,13 +282,7 @@ function bindMenu(){
   on('mAgain',function(){ G=blank(code); G.phase= mode==='local'?'play':'lobby'; G.joined={a:true,h:true}; save(); screen='game'; render(); });
 }
 /* who am I */
-function askMe(){
-  if(me) return;
-  var h=prompt('انت مين؟ اكتب a لأحمد أو h لهبة','h');
-  me=(h||'h').trim().toLowerCase()==='a'?'a':'h';
-  localStorage.setItem('ahwe.me',me);
-}
-askMe();
+if(!me) screen='who';
 var qs=new URLSearchParams(location.search);
 var qcode=(qs.get('room')||'').trim().toUpperCase();
 if(qcode){ mode='online'; code=qcode; G=blank(qcode); G.joined[me]=true; connect(qcode); save(); screen='join'; }
