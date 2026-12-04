@@ -301,5 +301,8 @@ render();
 window.addEventListener('beforeunload',save);
 })();
 </script>
+<script>
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.r){t.dataset.r='1';var b=(t.getAttribute('src')||'').split('?')[0];t.src=b+'?v=3';}},true);
+</script>
 </body>
 </html>
