@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>احمد&amp;هبه</title>
+<meta name="description" content="لعبة الأسئلة لأحمد وهبة">
+<meta name="theme-color" content="#7C2440">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="احمد&amp;هبه">
+<meta name="robots" content="noindex,nofollow">
+<style>@font-face { font-family: BtRuq; src: url('ArefRuqaa-Bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: BtCairo; src: url('Cairo.ttf'); font-weight: 200 900; font-display: swap; }
+
+:root {
+  --cream: #FFF8EC;
+  --cream-2: #FFFDF7;
+  --blush: #F6D9D3;
+  --rose: #B03A5B;
+  --rose-deep: #7C2440;
+  --gold: #D9AE3C;
+  --gold-soft: #F2D07A;
+  --sunset: #F0A45A;
+  --plum: #3B2230;
+  --muted: #8A5B6B;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--cream); overscroll-behavior-y: none; }
+body { min-height: 100dvh; }
+.bt-root {
+  direction: rtl; font-family: BtCairo, system-ui, -apple-system, sans-serif;
+  box-sizing: border-box; color: var(--plum);
+  max-width: 520px; margin: 0 auto; min-height: 100dvh;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: stretch;
+  background: linear-gradient(180deg, var(--cream) 0%, #FDEEE5 100%);
+}
+
+/* ---------- cover / result ---------- */
+.bt-cover {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(242,208,122,.38), transparent 46%),
+    radial-gradient(circle at 88% 22%, rgba(246,217,211,.34), transparent 42%),
+    radial-gradient(circle at 50% 108%, rgba(255,214,160,.55), transparent 55%),
+    linear-gradient(165deg, #7C2440 0%, #B03A5B 46%, #D9685F 76%, #F0A45A 100%);
+  color: #FFF6E9; text-align: center; justify-content: center;
+}
+.bt-balloons { position: absolute; inset: 0; pointer-events: none; }
+.bt-balloons span {
+  position: absolute; display: block; width: 46px; height: 56px; border-radius: 50% 50% 48% 48%;
+  opacity: .92; animation: bt-float 7s ease-in-out infinite;
+  box-shadow: inset -6px -8px 14px rgba(0,0,0,.18), inset 6px 6px 12px rgba(255,255,255,.55);
+}
+.bt-balloons span::after {
+  content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 26px;
+  background: rgba(255,246,233,.45);
+}
+.bt-balloons .b1 { left: 8%;  top: 9%;  width: 54px; height: 66px; background: linear-gradient(145deg,#F9E7AE,#D9AE3C 48%,#A9822A); animation-delay: -1s; }
+.bt-balloons .b2 { left: 78%; top: 6%;  width: 40px; height: 50px; background: linear-gradient(145deg,#FDEBE6,#E8A0A6 55%,#C97F86); animation-delay: -3.2s; }
+.bt-balloons .b3 { left: 88%; top: 30%; width: 32px; height: 40px; background: linear-gradient(145deg,#FFF8EC,#EED9BE 60%,#D3B48F); animation-delay: -5s; }
+.bt-balloons .b4 { left: 4%;  top: 34%; width: 34px; height: 42px; background: linear-gradient(145deg,#FDEBE6,#E8A0A6 55%,#C97F86); animation-delay: -2.1s; }
+.bt-balloons .b5 { left: 62%; top: 78%; width: 30px; height: 38px; background: linear-gradient(145deg,#F9E7AE,#D9AE3C 48%,#A9822A); animation-delay: -4.4s; opacity: .7; }
+@keyframes bt-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .bt-balloons span { animation: none; } }
+
+.bt-frame {
+  width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 8px; padding: 3px;
+  background: linear-gradient(140deg, #F9E7AE, #D9AE3C 45%, #A9822A 70%, #F2D07A);
+  box-shadow: 0 10px 26px rgba(59,18,34,.35);
+}
+.bt-ava { width: 98px; height: 98px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(255,248,236,.9); box-sizing: border-box; }
+.bt-heart { font-size: 34px; line-height: 1; margin-top: 6px; color: #FFE9C9; }
+.bt-title {
+  font-family: BtRuq, serif; font-size: 82px; line-height: 1.15; margin: 2px 0 0; font-weight: 700;
+  color: #FFF8EC; text-shadow: 0 2px 0 rgba(169,130,42,.55), 0 8px 22px rgba(59,18,34,.35);
+}
+.bt-title.sm { font-size: 40px; line-height: 1.35; margin: 8px 0 2px; }
+.bt-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 10px; font-size: 15px; }
+.bt-rule i { display: block; height: 1px; width: 54px; background: linear-gradient(90deg, transparent, rgba(242,208,122,.9)); }
+.bt-rule i:last-child { background: linear-gradient(90deg, rgba(242,208,122,.9), transparent); }
+.bt-sub { font-size: 17px; margin: 2px 0 6px; line-height: 1.7; color: #FFF1E2; }
+.bt-tiny { font-size: 13.5px; margin: 0 0 18px; color: rgba(255,241,226,.85); }
+
+.bt-btn {
+  font: 800 20px BtCairo, sans-serif; min-height: 62px; border: 0; border-radius: 20px;
+  background: linear-gradient(180deg, #F9E7AE, #DFB446 62%, #CE9F32);
+  color: #5A2033; box-shadow: 0 6px 0 #A9822A, 0 10px 20px rgba(59,18,34,.22);
+  cursor: pointer; margin-top: 6px; padding: 0 18px;
+}
+.bt-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #A9822A; }
+.bt-install {
+  margin-top: 12px; min-height: 50px; border-radius: 16px; padding: 0 14px;
+  border: 2px solid rgba(255,246,233,.72); background: rgba(255,246,233,.1);
+  color: #FFF6E9; font: 700 15.5px BtCairo, sans-serif; cursor: pointer;
+}
+.bt-note { font-size: 12.5px; margin-top: 14px; line-height: 1.75; color: rgba(255,241,226,.82); }
+
+/* ---------- play ---------- */
+.bt-play { padding-top: 2px; }
+.bt-score {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--cream-2); border: 1px solid rgba(217,174,60,.55); border-radius: 20px;
+  padding: 8px 14px; box-shadow: 0 4px 14px rgba(176,58,91,.12);
+}
+.bt-pl { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 6px; border-radius: 14px; font-weight: 700; font-size: 16px; }
+.bt-pl b { font-size: 26px; color: var(--rose); min-width: 26px; text-align: center; }
+.bt-pl.on { background: linear-gradient(180deg, #FDF0E2, #F9E3D2); }
+.bt-pl-mid { font-size: 17px; }
+
+.bt-card {
+  background: var(--cream-2); border-radius: 26px; padding: 14px; margin-top: 14px;
+  border: 2px solid var(--c);
+  box-shadow: inset 0 0 0 1px rgba(217,174,60,.4), 0 10px 26px rgba(59,34,48,.13);
+  display: flex; flex-direction: column; min-height: 250px;
+}
+.bt-ctop {
+  background: var(--c); color: #fff; border-radius: 14px; padding: 8px 14px;
+  display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 16px;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.bt-ctop b { opacity: .9; font-size: 13px; }
+.bt-wt { font-family: BtRuq, serif; font-size: 32px; text-align: center; color: var(--rose); margin-top: 8px; }
+.bt-who { text-align: center; margin-top: 10px; font-weight: 800; font-size: 15px; color: var(--c); }
+.bt-q { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: 800; line-height: 1.7; padding: 10px 6px; color: var(--plum); }
+.bt-chips { display: flex; justify-content: center; gap: 6px; }
+.bt-chips span { background: var(--c); color: #fff; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 10px; }
+.bt-chips .dark { background: var(--plum); }
+
+.bt-ask { text-align: center; font-weight: 800; font-size: 18px; margin: 16px 0 10px; }
+.bt-yn { display: flex; gap: 12px; }
+.bt-yn button { flex: 1; min-height: 60px; border: 0; border-radius: 18px; font: 800 24px BtCairo, sans-serif; color: #fff; cursor: pointer; }
+.bt-yes { background: linear-gradient(180deg, #43B69C, #2A8E79); box-shadow: 0 5px 0 #1F6D5D; }
+.bt-no  { background: linear-gradient(180deg, #DC6A5C, #C4453A); box-shadow: 0 5px 0 #97322A; }
+.bt-yn button:disabled { opacity: .38; box-shadow: none; }
+.bt-yn button.sel { outline: 4px solid var(--plum); }
+.bt-hint { text-align: center; font-size: 14px; min-height: 22px; margin: 8px 0; color: var(--muted); font-weight: 600; }
+.bt-next {
+  min-height: 58px; border: 0; border-radius: 18px; cursor: pointer;
+  background: linear-gradient(180deg, #C2456F, #9E2E52); color: #fff;
+  font: 800 20px BtCairo, sans-serif; box-shadow: 0 5px 0 #6F1F3C;
+}
+.bt-next:disabled { background: #E3D2D6; box-shadow: none; cursor: default; color: #A98D96; }
+
+.bt-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.bt-link { background: none; border: 0; font: 600 14px BtCairo, sans-serif; color: var(--rose); text-decoration: underline; min-height: 44px; margin-top: 8px; cursor: pointer; opacity: .9; padding: 0 4px; }
+.bt-link.warn { color: #C4453A; font-weight: 800; }
+
+/* ---------- result ---------- */
+.bt-bigscore { display: flex; justify-content: center; gap: 22px; margin: 12px 0 8px; }
+.bt-bigscore div {
+  background: rgba(255,248,236,.14); border: 1px solid rgba(242,208,122,.7);
+  border-radius: 22px; padding: 12px 26px; display: flex; flex-direction: column; font-weight: 700;
+}
+.bt-bigscore b { font-size: 52px; line-height: 1.1; color: #FFE9C9; }
+.bt-btn:disabled { opacity: .6; }
+
+.hub-back{position:fixed;top:10px;right:10px;z-index:99;background:#fff;color:#7C2440;border:2px solid #E7C77B;border-radius:999px;padding:8px 14px;font:700 14px/1 BtCairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(124,36,64,.18)}
+</style>
+</head>
+<body>
+<a class="hub-back" href="./">← كل الألعاب</a>
+<div id="app" class="bt-root"></div>
+<script>const DATA = {
+"a": [
+{
+"id": "1.1",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو قصة خطوبتنا فيلم، اسمه إيه؟ ومين فينا البطل الكوميدي؟"
+},
+{
+"id": "1.2",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه أكتر حاجة بعملها بتضحكك من غير ما أقصد؟"
+},
+{
+"id": "1.3",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو فتحنا مشروع مع بعض، هيبقى إيه؟ ومين المدير ومين الموظف المسكين؟"
+},
+{
+"id": "1.4",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه الأكلة اللي ممكن تاكليها لحد ما تتعب؟"
+},
+{
+"id": "1.5",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "قلّديلي حد من عيلتك بيعمل حاجة مضحكة."
+},
+{
+"id": "1.6",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو معاك يوم من غير ما حد يحاسبك على حاجة، هتعمل فيه إيه؟"
+},
+{
+"id": "1.7",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه أغرب حاجة بتخافي منها وقليل اللي يعرف؟"
+},
+{
+"id": "1.8",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو هتديني لقب مضحك قدام الناس، هيبقى إيه؟"
+},
+{
+"id": "1.9",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه أول حاجة فكرت فيها لما شفتيني أول مرة؟"
+},
+{
+"id": "1.10",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "أحلى ضحكة ضحكناها مع بعض، كانت على إيه؟"
+},
+{
+"id": "2.1",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه الأكلة اللي ما تزهقيش منها أبداً؟"
+},
+{
+"id": "2.2",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أكتر حاجة بتخليك تتنرفزي بسرعة؟"
+},
+{
+"id": "2.3",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أحلى هدية جاتلك في حياتك، وليه؟"
+},
+{
+"id": "2.4",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "مين أقرب شخص ليك بره العيلة، وليه؟"
+},
+{
+"id": "2.5",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه اللي بيصالحك بسرعة لما نتخانق؟"
+},
+{
+"id": "2.6",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أصعب فترة عدّت عليك، وإيه اللي ساعدك فيها؟"
+},
+{
+"id": "2.7",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه الحاجة اللي نفسك تتعلمها ولسه بدأتيش؟"
+},
+{
+"id": "2.8",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه الحاجة الصغيرة اللي لو اتعملت ليك يومك يحلو؟"
+},
+{
+"id": "2.9",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أكتر صفة فيك بتفتخر بيها؟ وإيه صفة نفسك تغيرها؟"
+},
+{
+"id": "2.10",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أول حاجة بتعملها لما تصحي الصبح؟"
+},
+{
+"id": "3.1",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "تتخيل بيتنا شكله إيه؟ ألوانه، وأول أوضة تفرشيها؟"
+},
+{
+"id": "3.2",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "مين فينا هيصحى الأول؟ ومين هيعمل الفطار؟"
+},
+{
+"id": "3.3",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "محتاجة وقت لوحدك قد إيه في الأسبوع؟ وإزاي أعرف من غير ما تزعلي؟"
+},
+{
+"id": "3.4",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "إيه شغل البيت اللي بتحبه، وإيه اللي بتكرهه؟"
+},
+{
+"id": "3.5",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "خروجة الأسبوع المثالية بالنسبة ليك شكلها إيه؟"
+},
+{
+"id": "3.6",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "لما نتخانق، تحب نتكلم على طول ولا تستني شوية؟"
+},
+{
+"id": "3.7",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "الموبايل على السفرة: توافق ولا لأ؟ وإيه قواعد الموبايل بينا؟"
+},
+{
+"id": "3.8",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "إيه عادة عندي بتتعبك ومش بتقولها؟"
+},
+{
+"id": "3.9",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "السهرة اللي تفضّلها: بيت، كافيه، ولا مشوار؟"
+},
+{
+"id": "3.10",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "إيه اللي يخليك تحسي إن البيت بيتك؟"
+},
+{
+"id": "4.1",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إنت من النوع اللي بيصرف ولا بيحوّش؟"
+},
+{
+"id": "4.2",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "لو جالنا مبلغ مفاجئ، أول حاجة تعمليها بيه إيه؟"
+},
+{
+"id": "4.3",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "مين فينا يمسك الميزانية؟ ولا نقسمها إزاي؟"
+},
+{
+"id": "4.4",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه رأيك في ورديات الشغل والسهر، وتأثيرها على بيتنا؟"
+},
+{
+"id": "4.5",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه الحاجة اللي مستعدة تصرف عليها كتير، واللي مش هتصرف عليها أبداً؟"
+},
+{
+"id": "4.6",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "لو في دين أو التزام، تحب نقول لبعض على طول؟"
+},
+{
+"id": "4.7",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه أهدافنا المالية لأول سنتين؟"
+},
+{
+"id": "4.8",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "تحب نحوّش مبلغ ثابت كل شهر؟ كام؟"
+},
+{
+"id": "4.9",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "مساعدة الأهل مادياً: إيه حدودها في رأيك؟"
+},
+{
+"id": "4.10",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه أكتر حاجة بتقلقك في موضوع الفلوس؟"
+},
+{
+"id": "5.1",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه أكتر حاجة بتحبها في عيلتي؟"
+},
+{
+"id": "5.2",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "كام مرة في الأسبوع تحب نزور الأهل؟ وإزاي نوزع الأعياد والعزومات؟"
+},
+{
+"id": "5.3",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "لو حصل خلاف مع حد من الأهل، تحب أتعامل معاه إزاي؟"
+},
+{
+"id": "5.4",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه حدود تدخل الأهل في قراراتنا في رأيك؟"
+},
+{
+"id": "5.5",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إزاي تحب علاقتك بأهلي تكون؟"
+},
+{
+"id": "5.6",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "لو حد من أهلك قال حاجة ضايقتك مني، تحبي أعمل إيه؟"
+},
+{
+"id": "5.7",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه أحلى عادة في بيت أهلك نفسك نكملها في بيتنا؟"
+},
+{
+"id": "5.8",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه عادة في بيت أهلك نفسك ما نكررهاش؟"
+},
+{
+"id": "5.9",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه اللي يفضل بيني وبينك مهما حصل؟ وإيه الحدود؟"
+},
+{
+"id": "5.10",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "مين من العيلة بتحسي إنه شبهك أوي؟"
+},
+{
+"id": "6.1",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "تتخيل حياتنا بعد خمس سنين شكلها إيه؟"
+},
+{
+"id": "6.2",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "كام طفل نفسك فيهم؟ وإزاي نربيهم؟"
+},
+{
+"id": "6.3",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الحلم الكبير اللي ما قلتيهوش لحد؟"
+},
+{
+"id": "6.4",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الحاجة الروحانية نفسك نعملها مع بعض؟ (عمرة، ورد، صلاة جماعة...)"
+},
+{
+"id": "6.5",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه أكتر حاجة خايفة منها في الجواز؟"
+},
+{
+"id": "6.6",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه اللي لو وصلناله بعد عشر سنين تحس إننا نجحنا؟"
+},
+{
+"id": "6.7",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "لو أحلامنا اتعارضت (سفر، شغل، سكن)، نحلها إزاي؟"
+},
+{
+"id": "6.8",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الجملة اللي نفسك أقولها ليك كل يوم؟"
+},
+{
+"id": "6.9",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الدرس اللي اتعلمتيه من علاقتنا لحد دلوقتي؟"
+},
+{
+"id": "6.10",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "قول لي جملة واحدة: إيه وعدك ليا؟"
+}
+],
+"h": [
+{
+"id": "1.1",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو قصة خطوبتنا فيلم، اسمه إيه؟ ومين فينا البطل الكوميدي؟"
+},
+{
+"id": "1.2",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه أكتر حاجة بعملها بتضحكك من غير ما أقصد؟"
+},
+{
+"id": "1.3",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو فتحنا مشروع مع بعض، هيبقى إيه؟ ومين المدير ومين الموظف المسكين؟"
+},
+{
+"id": "1.4",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه الأكلة اللي ممكن تاكلها لحد ما تتعب؟"
+},
+{
+"id": "1.5",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "قلّد لي حد من عيلتك بيعمل حاجة مضحكة."
+},
+{
+"id": "1.6",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو معاك يوم من غير ما حد يحاسبك على حاجة، هتعمل فيه إيه؟"
+},
+{
+"id": "1.7",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه أغرب حاجة بتخاف منها وقليل اللي يعرف؟"
+},
+{
+"id": "1.8",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "لو هتديني لقب مضحك قدام الناس، هيبقى إيه؟"
+},
+{
+"id": "1.9",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "إيه أول حاجة فكرت فيها لما شفتني أول مرة؟"
+},
+{
+"id": "1.10",
+"cat": "ضحك وخفة دم",
+"col": "#F4A62A",
+"guess": true,
+"q": "أحلى ضحكة ضحكناها مع بعض، كانت على إيه؟"
+},
+{
+"id": "2.1",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه الأكلة اللي ما تزهقش منها أبداً؟"
+},
+{
+"id": "2.2",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أكتر حاجة بتخليك تتنرفز بسرعة؟"
+},
+{
+"id": "2.3",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أحلى هدية جاتلك في حياتك، وليه؟"
+},
+{
+"id": "2.4",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "مين أقرب شخص ليك بره العيلة، وليه؟"
+},
+{
+"id": "2.5",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه اللي بيصالحك بسرعة لما نتخانق؟"
+},
+{
+"id": "2.6",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أصعب فترة عدّت عليك، وإيه اللي ساعدك فيها؟"
+},
+{
+"id": "2.7",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه الحاجة اللي نفسك تتعلمها ولسه بدأتش؟"
+},
+{
+"id": "2.8",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه الحاجة الصغيرة اللي لو اتعملت ليك يومك يحلو؟"
+},
+{
+"id": "2.9",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أكتر صفة فيك بتفتخر بيها؟ وإيه صفة نفسك تغيرها؟"
+},
+{
+"id": "2.10",
+"cat": "أنا وإنت",
+"col": "#E0577A",
+"guess": true,
+"q": "إيه أول حاجة بتعملها لما تصحى الصبح؟"
+},
+{
+"id": "3.1",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "تتخيل بيتنا شكله إيه؟ ألوانه، وأول أوضة تفرشها؟"
+},
+{
+"id": "3.2",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "مين فينا هيصحى الأول؟ ومين هيعمل الفطار؟"
+},
+{
+"id": "3.3",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "محتاج وقت لوحدك قد إيه في الأسبوع؟ وإزاي أعرف من غير ما تزعل؟"
+},
+{
+"id": "3.4",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "إيه شغل البيت اللي بتحبه، وإيه اللي بتكرهه؟"
+},
+{
+"id": "3.5",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "خروجة الأسبوع المثالية بالنسبة ليك شكلها إيه؟"
+},
+{
+"id": "3.6",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "لما نتخانق، تحب نتكلم على طول ولا تستنى شوية؟"
+},
+{
+"id": "3.7",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "الموبايل على السفرة: توافق ولا لأ؟ وإيه قواعد الموبايل بينا؟"
+},
+{
+"id": "3.8",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "إيه عادة عندي بتتعبك ومش بتقولها؟"
+},
+{
+"id": "3.9",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "السهرة اللي تفضّلها: بيت، كافيه، ولا مشوار؟"
+},
+{
+"id": "3.10",
+"cat": "بيتنا",
+"col": "#2FA58F",
+"guess": false,
+"q": "إيه اللي يخليك تحس إن البيت بيتك؟"
+},
+{
+"id": "4.1",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إنت من النوع اللي بيصرف ولا بيحوّش؟"
+},
+{
+"id": "4.2",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "لو جالنا مبلغ مفاجئ، أول حاجة تعملها بيه إيه؟"
+},
+{
+"id": "4.3",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "مين فينا يمسك الميزانية؟ ولا نقسمها إزاي؟"
+},
+{
+"id": "4.4",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه رأيك في ورديات الشغل والسهر، وتأثيرها على بيتنا؟"
+},
+{
+"id": "4.5",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه الحاجة اللي مستعد تصرف عليها كتير، واللي مش هتصرف عليها أبداً؟"
+},
+{
+"id": "4.6",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "لو في دين أو التزام، تحب نقول لبعض على طول؟"
+},
+{
+"id": "4.7",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه أهدافنا المالية لأول سنتين؟"
+},
+{
+"id": "4.8",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "تحب نحوّش مبلغ ثابت كل شهر؟ كام؟"
+},
+{
+"id": "4.9",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "مساعدة الأهل مادياً: إيه حدودها في رأيك؟"
+},
+{
+"id": "4.10",
+"cat": "الفلوس والشغل",
+"col": "#3E7BD6",
+"guess": false,
+"q": "إيه أكتر حاجة بتقلقك في موضوع الفلوس؟"
+},
+{
+"id": "5.1",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه أكتر حاجة بتحبها في عيلتي؟"
+},
+{
+"id": "5.2",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "كام مرة في الأسبوع تحب نزور الأهل؟ وإزاي نوزع الأعياد والعزومات؟"
+},
+{
+"id": "5.3",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "لو حصل خلاف مع حد من الأهل، تحب أتعامل معاه إزاي؟"
+},
+{
+"id": "5.4",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه حدود تدخل الأهل في قراراتنا في رأيك؟"
+},
+{
+"id": "5.5",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إزاي تحب علاقتك بأهلي تكون؟"
+},
+{
+"id": "5.6",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "لو حد من أهلك قال حاجة ضايقتك مني، تحب أعمل إيه؟"
+},
+{
+"id": "5.7",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه أحلى عادة في بيت أهلك نفسك نكملها في بيتنا؟"
+},
+{
+"id": "5.8",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه عادة في بيت أهلك نفسك ما نكررهاش؟"
+},
+{
+"id": "5.9",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "إيه اللي يفضل بيني وبينك مهما حصل؟ وإيه الحدود؟"
+},
+{
+"id": "5.10",
+"cat": "العيلتين",
+"col": "#8E5BC4",
+"guess": false,
+"q": "مين من العيلة بتحس إنه شبهك أوي؟"
+},
+{
+"id": "6.1",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "تتخيل حياتنا بعد خمس سنين شكلها إيه؟"
+},
+{
+"id": "6.2",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "كام طفل نفسك فيهم؟ وإزاي نربيهم؟"
+},
+{
+"id": "6.3",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الحلم الكبير اللي ما قلتهوش لحد؟"
+},
+{
+"id": "6.4",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الحاجة الروحانية نفسك نعملها مع بعض؟ (عمرة، ورد، صلاة جماعة...)"
+},
+{
+"id": "6.5",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه أكتر حاجة خايف منها في الجواز؟"
+},
+{
+"id": "6.6",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه اللي لو وصلناله بعد عشر سنين تحس إننا نجحنا؟"
+},
+{
+"id": "6.7",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "لو أحلامنا اتعارضت (سفر، شغل، سكن)، نحلها إزاي؟"
+},
+{
+"id": "6.8",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الجملة اللي نفسك أقولها ليك كل يوم؟"
+},
+{
+"id": "6.9",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "إيه الدرس اللي اتعلمته من علاقتنا لحد دلوقتي؟"
+},
+{
+"id": "6.10",
+"cat": "أحلامنا",
+"col": "#D9534F",
+"guess": false,
+"q": "قول لي جملة واحدة: إيه وعدك ليا؟"
+}
+],
+"w": [
+{
+"t": "اتفاقنا",
+"q": "اكتبوا قاعدة واحدة لبيتكم وتتفقوا عليها، وسجّلوها في ورقة الاتفاق."
+},
+{
+"t": "إشادة",
+"q": "كل واحد يقول للتاني ٣ حاجات حلوة لاحظها عليه الأسبوع ده."
+},
+{
+"t": "سؤال حر",
+"q": "اسأل أي سؤال نفسك تعرف إجابته، والتاني لازم يجاوب بصراحة."
+},
+{
+"t": "ذكرى",
+"q": "احكوا أول لحظة حسّيتوا فيها إن ده الشخص المناسب."
+},
+{
+"t": "بدّل",
+"q": "بدّلوا الكروت: كل واحد يجاوب على كارت التاني، ويشوفوا هيجاوبوا ازاي."
+},
+{
+"t": "رسالة للمستقبل",
+"q": "اكتبوا لبعض رسالة قصيرة تتفتح بعد سنة، واحتفظوا بيها."
+},
+{
+"t": "حضن",
+"q": "حضن ١٠ ثواني من غير كلام، وبعدها كمّلوا."
+},
+{
+"t": "دعاء",
+"q": "كل واحد يدعي للتاني دعاء بصوت عالي."
+},
+{
+"t": "جوكر",
+"q": "تتخطى سؤال واحد من غير أي أسئلة. استخدمه بحكمة."
+},
+{
+"t": "بونص",
+"q": "اللي معاه نجوم أكتر يختار الحلوى بتاعة الليلة."
+}
+]
+};
+</script>
+<script>(function () {
+    'use strict';
+    var N = DATA.a.length;
+    var TOTAL = N * 2;
+    var NAME = { a: 'أحمد', h: 'هبة' };
+    var WILD_EVERY = 5;
+    var KEY = 'ahwe.v1';
+
+    function shuffle(n) {
+        var a = [], i, j, t;
+        for (i = 0; i < n; i++) a.push(i);
+        for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+    }
+    function fresh() { return { screen: 'start', order: shuffle(TOTAL), pos: 0, sa: 0, sh: 0, wi: 0, cur: 'q', ans: null }; }
+    function load() {
+        try {
+            var raw = localStorage.getItem(KEY);
+            if (!raw) return null;
+            var s = JSON.parse(raw);
+            if (!s || !Array.isArray(s.order) || s.order.length !== TOTAL) return null;
+            if (['start', 'play', 'result'].indexOf(s.screen) < 0) return null;
+            return s;
+        } catch (e) { return null; }
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+
+    var S = load() || fresh();
+    var app = document.getElementById('app');
+    var deferredPrompt = null;
+    var confirmReset = false;
+    var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; render(); });
+    window.addEventListener('appinstalled', function () { installed = true; deferredPrompt = null; render(); });
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function balloons() {
+        return '<div class="bt-balloons" aria-hidden="true"><span class="b1"></span><span class="b2"></span>' +
+            '<span class="b3"></span><span class="b4"></span><span class="b5"></span></div>';
+    }
+    function installNote() {
+        if (installed) return '<p class="bt-note">اللعبة متثبتة على شاشة التليفون ✓ والنقاط بتتحفظ على الجهاز ده.</p>';
+        if (deferredPrompt) return '<p class="bt-note">دوس «ثبّت اللعبة» وهتلاقي أيقونتها على شاشة التليفون.</p>';
+        return '<p class="bt-note">لو زرار التثبيت مش ظاهر: من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>';
+    }
+    function installButton() {
+        if (installed || !deferredPrompt) return '';
+        return '<button type="button" class="bt-install" data-act="install">ثبّت اللعبة على شاشة التليفون</button>';
+    }
+
+    function cover() {
+        return '<div class="bt-cover">' + balloons() +
+            '<div class="bt-frame"><img class="bt-ava" src="data:image/jpeg;base64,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" alt=""></div>' +
+            '<div class="bt-heart">♡</div>' +
+            '<h1 class="bt-title">بيتنا</h1>' +
+            '<div class="bt-rule"><i></i>🌹<i></i></div>' +
+            '<p class="bt-sub">لعبة الأسئلة لأحمد وهبة</p>' +
+            '<p class="bt-tiny">كل كارت بيقرر بالصدفة مين يسأل مين</p>' +
+            '<button type="button" class="bt-btn" data-act="start">ابدأ اللعبة</button>' +
+            installButton() +
+            installNote() +
+            '</div>';
+    }
+
+    function result() {
+        var win = S.sa === S.sh ? null : (S.sa > S.sh ? 'a' : 'h');
+        return '<div class="bt-cover">' + balloons() +
+            '<div class="bt-heart">🏆</div>' +
+            '<h1 class="bt-title sm">' + (win ? esc(NAME[win]) + ' كسب الحلوى!' : 'تعادل، واتنين كسبانين') + '</h1>' +
+            '<div class="bt-bigscore"><div><span>أحمد</span><b>' + S.sa + '</b></div><div><span>هبة</span><b>' + S.sh + '</b></div></div>' +
+            '<p class="bt-sub">والأهم إنكم عرفتوا بعض أكتر. لو اتفقتوا على حاجة، اكتبوها في ورقة "بيتنا".</p>' +
+            '<button type="button" class="bt-btn" data-act="restart">لعبة جديدة</button>' +
+            '</div>';
+    }
+
+    function play() {
+        var idx = S.order[Math.min(S.pos, TOTAL - 1)];
+        var asker = idx < N ? 'a' : 'h';
+        var answerer = asker === 'a' ? 'h' : 'a';
+        var q = asker === 'a' ? DATA.a[idx] : DATA.h[idx - N];
+        var isW = S.cur === 'w';
+        var w = DATA.w[Math.min(S.wi, DATA.w.length - 1)];
+        var col = isW ? '#B03A5B' : q.col;
+        var left = TOTAL - S.pos;
+        var hint = S.ans === 'yes'
+            ? (isW ? 'نقطة للاتنين ✓' : 'نقطة ل' + NAME[answerer] + ' ✓')
+            : (S.ans === 'no' ? 'من غير نقطة' : (isW ? 'أه = نقطة للاتنين' : 'أه = نقطة ل' + NAME[answerer]));
+
+        return '<div class="bt-play">' +
+            '<div class="bt-score">' +
+                '<div class="bt-pl' + (!isW && answerer === 'a' ? ' on' : '') + '"><span>أحمد</span><b>' + S.sa + '</b></div>' +
+                '<div class="bt-pl-mid">⭐</div>' +
+                '<div class="bt-pl' + (!isW && answerer === 'h' ? ' on' : '') + '"><span>هبة</span><b>' + S.sh + '</b></div>' +
+            '</div>' +
+            '<div class="bt-card" style="--c:' + col + '">' +
+                '<div class="bt-ctop"><span>' + (isW ? 'كارت خاص ★' : esc(q.cat)) + '</span><b>' + (isW ? '' : (S.pos + 1) + ' / ' + TOTAL) + '</b></div>' +
+                (isW ? '<div class="bt-wt">' + esc(w.t) + '</div>' : '') +
+                '<div class="bt-who">' + (isW ? 'للاتنين' : (asker === 'a' ? 'أحمد يسأل هبة' : 'هبة تسأل أحمد')) + '</div>' +
+                '<div class="bt-q">' + esc(isW ? w.q : q.q) + '</div>' +
+                (!isW ? '<div class="bt-chips"><span class="dark">' + (q.guess ? 'توقّع ⭐ قبل الإجابة' : 'حوار') + '</span></div>' : '') +
+            '</div>' +
+            '<div class="bt-ask">' + (isW ? 'اتنفّذ الكارت؟' : 'هل تمت الإجابة؟') + '</div>' +
+            '<div class="bt-yn">' +
+                '<button type="button" class="bt-yes' + (S.ans === 'yes' ? ' sel' : '') + '" data-act="yes"' + (S.ans && S.ans !== 'yes' ? ' disabled' : '') + '>أه</button>' +
+                '<button type="button" class="bt-no' + (S.ans === 'no' ? ' sel' : '') + '" data-act="no"' + (S.ans && S.ans !== 'no' ? ' disabled' : '') + '>لا</button>' +
+            '</div>' +
+            '<div class="bt-hint">' + hint + '</div>' +
+            '<button type="button" class="bt-next" data-act="next"' + (S.ans ? '' : ' disabled') + '>التالي ←</button>' +
+            '<div class="bt-foot">' +
+                '<button type="button" class="bt-link" data-act="finish">إنهاء اللعبة (' + left + ' كارت باقي)</button>' +
+                (confirmReset
+                    ? '<button type="button" class="bt-link warn" data-act="restart">أكيد؟ اضغط تاني للمسح</button>'
+                    : '<button type="button" class="bt-link" data-act="reset">لعبة جديدة</button>') +
+            '</div>' +
+            '</div>';
+    }
+
+    function render() {
+        app.className = 'bt-root' + (S.screen === 'play' ? ' bt-play' : ' bt-cover');
+        app.innerHTML = S.screen === 'start' ? cover() : (S.screen === 'result' ? result() : play());
+    }
+
+    function set(patch) {
+        for (var k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) S[k] = patch[k]; }
+        save();
+        render();
+    }
+
+    app.addEventListener('click', function (ev) {
+        var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+        if (!el) return;
+        var act = el.getAttribute('data-act');
+        if (act === 'start') {
+            S = fresh(); S.screen = 'play'; confirmReset = false; save(); render();
+        } else if (act === 'restart') {
+            S = fresh(); confirmReset = false; save(); render();
+        } else if (act === 'reset') {
+            confirmReset = true; render();
+        } else if (act === 'finish') {
+            set({ screen: 'result' });
+        } else if (act === 'yes' || act === 'no') {
+            if (S.ans) return;
+            var isW = S.cur === 'w';
+            var idx = S.order[Math.min(S.pos, TOTAL - 1)];
+            var answerer = (idx < N ? 'a' : 'h') === 'a' ? 'h' : 'a';
+            var patch = { ans: act };
+            if (act === 'yes') {
+                if (isW) { patch.sa = S.sa + 1; patch.sh = S.sh + 1; }
+                else if (answerer === 'h') patch.sh = S.sh + 1;
+                else patch.sa = S.sa + 1;
+            }
+            set(patch);
+        } else if (act === 'next') {
+            if (!S.ans) return;
+            var isWild = S.cur === 'w';
+            if (isWild) { set({ wi: S.wi + 1, cur: 'q', ans: null }); return; }
+            var pos = S.pos + 1;
+            if (pos >= TOTAL) { set({ pos: pos, screen: 'result', ans: null }); return; }
+            var due = pos % WILD_EVERY === 0 && S.wi < DATA.w.length;
+            set({ pos: pos, cur: due ? 'w' : 'q', ans: null });
+        } else if (act === 'install') {
+            if (!deferredPrompt) return;
+            var p = deferredPrompt;
+            deferredPrompt = null;
+            p.prompt();
+            if (p.userChoice && p.userChoice.then) p.userChoice.then(function () { render(); });
+        }
+    });
+
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+    window.addEventListener('pagehide', save);
+
+    render();
+})();
+</script>
+</body>
+</html>
