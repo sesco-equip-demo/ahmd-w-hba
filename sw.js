@@ -1,4 +1,4 @@
-const CACHE = 'ahwe-v9';
+const CACHE = 'ahwe-v10';
 const ASSETS = ['./','./index.html','./board.html','./cards.html','./ludo.html','./style.css','./app.js','./questions.js','./mqtt.min.js','./manifest.webmanifest',
   './Cairo.ttf','./ArefRuqaa-Bold.ttf','./icon-192.png','./icon-512.png','./maskable-512.png',
   './face-a.jpg','./face-h.jpg','./face-both.jpg'];
@@ -8,5 +8,5 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
-  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then((hit)=> hit || fetch(e.request).then((res)=>{ const cp=res.clone(); caches.open(CACHE).then((c)=>c.put(e.request,cp)).catch(()=>{}); return res; }).catch(()=>caches.match('./index.html'))));
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then((hit)=> hit || fetch(e.request).then((res)=>{ const cp=res.clone(); if(res && res.ok) caches.open(CACHE).then((c)=>c.put(e.request,cp)).catch(()=>{}); return res; }).catch(()=>caches.match('./index.html'))));
 });
