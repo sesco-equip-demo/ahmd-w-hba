@@ -104,6 +104,7 @@
         if (!G || (s.seq || 0) >= (G.seq || 0)) {
             var wasJoin = G ? G.joined : null;
             G = s;
+            if (screen === 'lobby' && G.phase === 'play') screen = 'game';
             if (!wasJoin || !wasJoin[me]) { if (G.joined[me] === false) { G.joined[me] = true; G.seq++; publish(); } }
             render();
         }
@@ -134,6 +135,8 @@
     }
     function startGame() {
         if (!G || !G.joined.a || !G.joined.h) return;
+        if (mode === 'online' && !host) return;
+        screen = 'game';
         G.phase = 'play'; G.turn = 'h'; G.pos = { a: 1, h: 1 }; G.winner = null; G.used = [];
         pickCard(G); G.seq++; commit();
     }
@@ -259,7 +262,7 @@
         if (!G) {
             body = '<div class="lobbybox"><div class="big">بندور على الروم…</div><p class="note">استنى لحظة.</p></div>';
         } else {
-            var iAmHost = G.joined[me] && G.code;
+            var iAmHost = host;
             var bothIn = G.joined.a && G.joined.h;
             body = '<div class="lobbybox">' +
                 '<div class="big">كود الروم</div>' +
@@ -274,7 +277,9 @@
                 '<div class="pill">' + (G.joined.h ? '✓ ' : '… ') + 'هبة</div>' +
                 '</div>' +
                 (bothIn
-                    ? '<button class="btn ok" style="margin-top:14px;width:100%" data-act="start">يلا نبدأ</button>'
+                    ? (iAmHost
+                        ? '<button class="btn ok" style="margin-top:14px;width:100%" data-act="start">يلا نبدأ</button>'
+                        : '<p class="note" style="margin-top:14px">مستنيين اللي عمل الروم يدوس «يلا نبدأ».</p>')
                     : '<p class="note" style="margin-top:14px">اللعبة هتبدأ لما الاتنين يدخلوا.</p>') +
                 '<button class="linkbtn" data-act="home">خروج</button>' +
                 '</div>';
