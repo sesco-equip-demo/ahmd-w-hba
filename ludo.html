@@ -63,7 +63,7 @@ var NAME={a:'أحمد',h:'هبة'}, FACE={a:'face-a.jpg',h:'face-h.jpg'};
 var BROKER='wss://broker.emqx.io:8084/mqtt';
 var wrap=document.getElementById('wrap');
 var me=localStorage.getItem('ahwe.me')||null;
-var mode=null, code=null, G=null, net=null, screen='home', toastMsg=null, toastT=0;
+var mode=null, code=null, G=null, net=null, host=false, screen='home', toastMsg=null, toastT=0;
 var RING=[], HOME={a:[],h:[]};
 var START={h:0,a:26}, SAFE={0:1,8:1,13:1,21:1,26:1,34:1,39:1,47:1};
 
@@ -123,13 +123,24 @@ function applyMove(g,p,idx,d){
 function topic(c){return 'ludo2/'+c;}
 function connect(c,cb){
   var cl=window.mqtt.connect(BROKER,{clientId:'ludo_'+Math.random().toString(36).slice(2,10),clean:true,reconnectPeriod:2500,connectTimeout:10000,keepalive:30});
-  var st={client:cl,ready:false};
-  cl.on('connect',function(){st.ready=true;cl.subscribe(topic(c),{qos:0});render();});
+  var st={client:cl,ready:false,got:false};
+  cl.on('connect',function(){st.ready=true;cl.subscribe(topic(c),{qos:0});cl.subscribe(topic(c)+'/join',{qos:0});
+    if(!st.beat) st.beat=setInterval(function(){ lbeat(st,c); },1800); render();});
   cl.on('reconnect',function(){st.ready=false;render();});
   cl.on('close',function(){st.ready=false;render();});
   cl.on('error',function(){st.ready=false;render();});
-  cl.on('message',function(t,pl){ try{ var g=JSON.parse(pl.toString()); if(g&&g.code===c){ G=g; render(); } }catch(e){} });
+  cl.on('message',function(t,pl){ try{
+    var raw=pl.toString();
+    if(t.slice(-5)==='/join'){ var j=JSON.parse(raw);
+      if(j&&j.from&&G&&host&&G.code===c){ if(!G.joined[j.from]){G.joined[j.from]=true;G.seq++;} cl.publish(topic(c),JSON.stringify(G),{qos:0,retain:false}); render(); }
+      return; }
+    var g=JSON.parse(raw); if(g&&g.code===c){ st.got=true; G=g; render(); } }catch(e){} });
   net=st; return st;
+}
+function lbeat(st,c){
+  if(!st.ready||mode!=='online'||code!==c) return;
+  if(host){ if(G&&G.code===c){ G.ts=Date.now(); st.client.publish(topic(c),JSON.stringify(G),{qos:0,retain:false}); } }
+  else if(!st.got){ st.client.publish(topic(c)+'/join',JSON.stringify({from:me}),{qos:0}); }
 }
 function publish(){
   if(!net||!net.ready||!code||!G) return;
@@ -271,11 +282,11 @@ function bindMenu(){
   on('mWhoA',function(){ me='a'; localStorage.setItem('ahwe.me','a'); screen='home'; render(); });
   on('mOnline',function(){ mode='online'; screen='menu'; render(); });
   on('mLocal',function(){ mode='local'; code=null; G=blank(''); G.phase='play'; G.joined={a:true,h:true}; screen='game'; save(); render(); });
-  on('mCreate',function(){ mode='online'; code=genCode(); G=blank(code); G.joined[me||'h']=true; connect(code); save(); screen='join'; render(); });
+  on('mCreate',function(){ mode='online'; host=true; code=genCode(); G=blank(code); G.joined[me||'h']=true; connect(code); save(); screen='join'; render(); });
   on('mJoin',function(){
     var v=(wrap.querySelector('#codeIn')||{}).value||''; v=v.trim().toUpperCase();
     if(v.length<6){ toast('اكتب الكود صح'); return; }
-    mode='online'; code=v; G=blank(v); G.joined[me||'h']=true; connect(v); save(); screen='join'; render();
+    mode='online'; host=false; code=v; G=blank(v); G.joined[me||'h']=true; connect(v); save(); screen='join'; render();
   });
   on('mCopy',function(){ if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){toast('اتنسخ');}); });
   on('mStart',function(){ if(!G) G=blank(code); G.phase='play'; G.joined={a:true,h:true}; G.turn='h'; save(); screen='game'; render(); });
@@ -285,7 +296,7 @@ function bindMenu(){
 if(!me) screen='who';
 var qs=new URLSearchParams(location.search);
 var qcode=(qs.get('room')||'').trim().toUpperCase();
-if(qcode){ mode='online'; code=qcode; G=blank(qcode); G.joined[me]=true; connect(qcode); save(); screen='join'; }
+if(qcode){ mode='online'; host=false; code=qcode; G=blank(qcode); G.joined[me]=true; connect(qcode); save(); screen='join'; }
 render();
 window.addEventListener('beforeunload',save);
 })();
