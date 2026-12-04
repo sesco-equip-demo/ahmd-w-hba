@@ -36,41 +36,128 @@ h1{font-family:BtRuq,serif;font-size:38px;line-height:1.25;margin:0;color:#FFF6E
 .g .ar{margin-inline-start:auto;color:#C98A2A;font-size:22px}
 .install{width:100%;max-width:430px;border:2px solid #E7C77B;background:#fff;color:#7C2440;font:800 15px/1 BtCairo,system-ui;padding:14px;border-radius:16px;box-shadow:0 6px 18px rgba(124,36,64,.10)}
 .foot{font-size:11.5px;color:#A9838F;text-align:center;max-width:400px;line-height:1.7}
+.card{width:100%;max-width:430px;background:#fff;border:2px solid #F3DFC6;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 26px rgba(124,36,64,.10)}
+.lbl{font-weight:800;font-size:14px;color:#7C2440}
+.inp{width:100%;border:2px solid #F3DFC6;border-radius:14px;padding:13px;font:700 16px/1 BtCairo,system-ui;color:#7C2440;background:#FFFDF8;text-align:center}
+.btn{border:none;border-radius:16px;padding:15px;font:800 15px/1 BtCairo,system-ui;color:#4A2230;background:linear-gradient(160deg,#FFE9C9,#E7C77B);box-shadow:0 8px 20px rgba(201,138,42,.28)}
+.btn.alt{background:#fff;color:#7C2440;border:2px solid #E7C77B;box-shadow:none}
+.pick{display:flex;gap:10px}
+.pick button{flex:1;border-radius:16px;padding:14px 10px;border:2px solid #F3DFC6;background:#fff;font:800 15px/1 BtCairo,system-ui;color:#7C2440}
+.pick button.sel{border-color:#C98A2A;background:#FFF6E6;box-shadow:0 0 0 3px rgba(201,138,42,.16)}
+.pick img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;border:2px solid #E7C77B}
+.small{font-size:12px;color:#8A5B6B;line-height:1.7;text-align:center}
+.who{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:430px;font-size:12.5px;color:#8A5B6B;padding:0 4px}
+.who b{color:#7C2440}
+.who button{border:none;background:none;color:#B8446A;font:700 12.5px BtCairo,system-ui;text-decoration:underline}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#7C2440;color:#FFF6E6;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:200}
 </style>
 </head>
 <body>
-<div class="hero">
-  <img class="ava" src="face-both.jpg" alt="">
-  <h1>احمد &amp; هبه</h1>
-  <div class="tag">ثلاث ألعاب — نفس الكود، تليفونين</div>
-</div>
-<div class="games">
-  <a class="g" href="cards.html">
-    <span class="ico">💌</span>
-    <span><span class="tt">الكروت</span><span class="ds">كروت أسئلة، تسأل وتجاوب وتعدّ النقط</span></span>
-    <span class="ar">‹</span>
-  </a>
-  <a class="g" href="board.html">
-    <span class="ico">🎲</span>
-    <span><span class="tt">سلم وثعبان</span><span class="ds">جاوب صح وتقدّم، أول واحد يوصل 100</span></span>
-    <span class="ar">‹</span>
-  </a>
-  <a class="g" href="ludo.html">
-    <span class="ico">🎯</span>
-    <span><span class="tt">لودو</span><span class="ds">طقمين، زهر، وأول واحد يوصّل الأربعة</span></span>
-    <span class="ar">‹</span>
-  </a>
-</div>
-<button class="install" id="inst">ثبّت اللعبة على شاشة التليفون</button>
-<div class="foot">كل لعبة ليها شاشتها. الكود الواحد يفتح نفس اللعبة على التليفون التاني.</div>
+<div id="app"></div>
 <script>
+(function(){
+'use strict';
+var NAME={a:'أحمد',h:'هبة'}, FACE={a:'face-a.jpg',h:'face-h.jpg'};
+var app=document.getElementById('app');
+var KEY='ahwe.accounts.v1';
+var toastMsg=null,toastT=0;
+function toast(m){toastMsg=m;toastT=Date.now();render();setTimeout(function(){if(Date.now()-toastT>=2200){toastMsg=null;render();}},2400);}
+function accounts(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+function saveAccounts(a){ localStorage.setItem(KEY,JSON.stringify(a)); }
+function b64(buf){ var b=new Uint8Array(buf),s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+function rnd(n){ var b=new Uint8Array(n); crypto.getRandomValues(b); return b; }
+async function hashPass(pass,saltB64){
+  var enc=new TextEncoder();
+  var salt=Uint8Array.from(atob(saltB64),function(c){return c.charCodeAt(0);});
+  var key=await crypto.subtle.importKey('raw',enc.encode(pass),{name:'PBKDF2'},false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:120000,hash:'SHA-256'},key,256);
+  return b64(bits);
+}
+var view='hub', pick=null;
+
+function render(){
+  var html='';
+  if(view==='setup') html=setupHTML();
+  else if(view==='login') html=loginHTML();
+  else html=hubHTML();
+  app.innerHTML=html+(toastMsg?'<div class="toast">'+toastMsg+'</div>':'');
+  bind();
+}
+function setupHTML(){
+  return '<div class="hero"><img class="ava" src="face-both.jpg" alt=""><h1>احمد &amp; هبه</h1>'+
+    '<div class="tag">اعمل حسابك الأول — اسم وكلمة سر بس</div></div>'+
+    '<div class="card"><div class="lbl">انت مين؟</div>'+
+    '<div class="pick" id="pick">'+
+      '<button data-u="h" class="'+(pick==='h'?'sel':'')+'"><img src="face-h.jpg" alt="">هبة</button>'+
+      '<button data-u="a" class="'+(pick==='a'?'sel':'')+'"><img src="face-a.jpg" alt="">أحمد</button>'+
+    '</div>'+
+    '<input class="inp" id="p1" type="password" inputmode="text" placeholder="كلمة السر (4 حروف أو أكتر)">'+
+    '<input class="inp" id="p2" type="password" inputmode="text" placeholder="اكتبها تاني">'+
+    '<button class="btn" id="doSetup">اعمل الحساب</button>'+
+    '<div class="small">الحساب بيتخزن على التليفون ده لوحده، وكلمة السر بتتحفظ مشفّرة (هاش) — مفيش سيرفر ولا إيميل ولا أي بيانات شخصية.</div></div>';
+}
+function loginHTML(){
+  return '<div class="hero"><img class="ava" src="'+FACE[pick]+'" alt=""><h1>'+NAME[pick]+'</h1>'+
+    '<div class="tag">اكتب كلمة السر بتاعتك</div></div>'+
+    '<div class="card"><input class="inp" id="p1" type="password" placeholder="كلمة السر">'+
+    '<button class="btn" id="doLogin">افتح</button>'+
+    '<button class="btn alt" id="switchUser">مش أنا — غيّر الحساب</button></div>';
+}
+function hubHTML(){
+  var me=localStorage.getItem('ahwe.me');
+  return '<div class="hero"><img class="ava" src="face-both.jpg" alt=""><h1>احمد &amp; هبه</h1>'+
+    '<div class="tag">ثلاث ألعاب — نفس الكود، تليفونين</div></div>'+
+    (me?'<div class="who"><span>بتلعب باسم <b>'+NAME[me]+'</b></span><button id="logout">تغيير الحساب</button></div>':'')+
+    '<div class="games">'+
+    tile('cards.html','💌','الكروت','كروت أسئلة، تسأل وتجاوب وتعدّ النقط')+
+    tile('board.html','🎲','سلم وثعبان','جاوب صح وتقدّم، أول واحد يوصل 100')+
+    tile('ludo.html','🎯','لودو','طقمين، زهر، وأول واحد يوصّل الأربعة')+
+    '</div>'+
+    '<button class="install" id="inst">ثبّت اللعبة على شاشة التليفون</button>'+
+    '<div class="foot">كل لعبة ليها شاشتها. الكود الواحد يفتح نفس اللعبة على التليفون التاني.</div>';
+}
+function tile(href,ico,tt,ds){
+  return '<a class="g" href="'+href+'"><span class="ico">'+ico+'</span>'+
+    '<span><span class="tt">'+tt+'</span><span class="ds">'+ds+'</span></span><span class="ar">‹</span></a>';
+}
+function bind(){
+  var el;
+  if((el=app.querySelector('#pick'))){ el.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; pick=b.getAttribute('data-u'); render(); }); }
+  if((el=app.querySelector('#doSetup'))) el.addEventListener('click',async function(){
+    var p1=app.querySelector('#p1').value||'', p2=app.querySelector('#p2').value||'';
+    if(!pick){ toast('اختار مين انت'); return; }
+    if(p1.length<4){ toast('كلمة السر 4 حروف أو أكتر'); return; }
+    if(p1!==p2){ toast('الكلمتين مش زي بعض'); return; }
+    var a=accounts(); var salt=b64(rnd(16));
+    a[pick]={salt:salt,hash:await hashPass(p1,salt),ts:Date.now()};
+    saveAccounts(a); localStorage.setItem('ahwe.me',pick);
+    view='hub'; render(); toast('اتعمل حساب '+NAME[pick]);
+  });
+  if((el=app.querySelector('#doLogin'))) el.addEventListener('click',async function(){
+    var p=app.querySelector('#p1').value||'';
+    var a=accounts(), rec=a[pick];
+    if(!rec){ toast('مفيش حساب هنا'); return; }
+    var h=await hashPass(p,rec.salt);
+    if(h!==rec.hash){ toast('كلمة السر غلط'); return; }
+    localStorage.setItem('ahwe.me',pick); view='hub'; render(); toast('أهلاً '+NAME[pick]);
+  });
+  if((el=app.querySelector('#switchUser'))) el.addEventListener('click',function(){ view='hub'; pick=null; render(); });
+  if((el=app.querySelector('#logout'))) el.addEventListener('click',function(){ localStorage.removeItem('ahwe.me'); pick=null; render(); });
+  if((el=app.querySelector('#inst'))) el.addEventListener('click',function(){ if(dp){dp.prompt();dp=null;return;} alert('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».'); });
+}
 var dp=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
-document.getElementById('inst').addEventListener('click',function(){
-  if(dp){dp.prompt();dp=null;return;}
-  alert('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».');
-});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+
+var a0=accounts();
+if(!a0.h && !a0.a){ view='setup'; }
+else {
+  var me=localStorage.getItem('ahwe.me');
+  if(me && a0[me]){ view='hub'; }
+  else { var who=(a0.h&&!a0.a)?'h':((a0.a&&!a0.h)?'a':null); if(who){ pick=who; view='login'; } else { view='hub'; } }
+}
+render();
+})();
 </script>
 </body>
 </html>
