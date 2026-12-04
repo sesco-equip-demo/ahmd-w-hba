@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>احمد&amp;هبه</title>
-<meta name="description" content="لعبة أحمد وهبة">
+<title>احمد&هبه</title>
+<meta name="description" content="ثلاث ألعاب لأحمد وهبة">
 <meta name="theme-color" content="#7C2440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -12,14 +12,65 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="احمد&amp;هبه">
+<meta name="apple-mobile-web-app-title" content="احمد&هبه">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style.css">
+<style>
+@font-face { font-family: BtRuq; src: url('ArefRuqaa-Bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: BtCairo; src: url('Cairo.ttf'); font-weight: 200 900; font-display: swap; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:BtCairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:#FFF8EC;color:#4A2230;min-height:100vh;padding:16px 14px 28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero{position:relative;width:100%;max-width:430px;border-radius:26px;padding:22px 18px 18px;text-align:center;overflow:hidden;
+background:radial-gradient(120% 90% at 20% 0%,#E9A0A8 0%,#D4707F 38%,#B8446A 68%,#7C2440 100%);box-shadow:0 14px 34px rgba(124,36,64,.28)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(255,196,120,0) 0%,rgba(255,183,94,.55) 100%)}
+.hero>*{position:relative;z-index:2}
+.ava{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #E7C77B;box-shadow:0 8px 20px rgba(60,10,30,.35);margin:0 auto 10px;display:block}
+h1{font-family:BtRuq,serif;font-size:38px;line-height:1.25;margin:0;color:#FFF6E6;text-shadow:0 3px 0 rgba(90,20,45,.35)}
+.tag{color:#FFE9C9;font-size:13px;margin-top:6px;opacity:.95}
+.games{width:100%;max-width:430px;display:flex;flex-direction:column;gap:12px}
+.g{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:14px 16px;border:2px solid #F3DFC6;box-shadow:0 8px 22px rgba(124,36,64,.10);transition:transform .12s ease}
+.g:active{transform:scale(.985)}
+.g .ico{width:54px;height:54px;flex:0 0 54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,#FFE9C9,#F6C9D2);border:2px solid #E7C77B}
+.g .tt{font-weight:800;font-size:17px;color:#7C2440}
+.g .ds{font-size:12.5px;color:#8A5B6B;margin-top:3px;line-height:1.5}
+.g .ar{margin-inline-start:auto;color:#C98A2A;font-size:22px}
+.install{width:100%;max-width:430px;border:2px solid #E7C77B;background:#fff;color:#7C2440;font:800 15px/1 BtCairo,system-ui;padding:14px;border-radius:16px;box-shadow:0 6px 18px rgba(124,36,64,.10)}
+.foot{font-size:11.5px;color:#A9838F;text-align:center;max-width:400px;line-height:1.7}
+</style>
 </head>
 <body>
-<div id="app"></div>
-<script src="mqtt.min.js"></script>
-<script src="questions.js"></script>
-<script src="app.js"></script>
+<div class="hero">
+  <img class="ava" src="face-both.jpg" alt="">
+  <h1>احمد &amp; هبه</h1>
+  <div class="tag">ثلاث ألعاب — نفس الكود، تليفونين</div>
+</div>
+<div class="games">
+  <a class="g" href="cards.html">
+    <span class="ico">💌</span>
+    <span><span class="tt">الكروت</span><span class="ds">كروت أسئلة، تسأل وتجاوب وتعدّ النقط</span></span>
+    <span class="ar">‹</span>
+  </a>
+  <a class="g" href="board.html">
+    <span class="ico">🎲</span>
+    <span><span class="tt">سلم وثعبان</span><span class="ds">جاوب صح وتقدّم، أول واحد يوصل 100</span></span>
+    <span class="ar">‹</span>
+  </a>
+  <a class="g" href="ludo.html">
+    <span class="ico">🎯</span>
+    <span><span class="tt">لودو</span><span class="ds">طقمين، زهر، وأول واحد يوصّل الأربعة</span></span>
+    <span class="ar">‹</span>
+  </a>
+</div>
+<button class="install" id="inst">ثبّت اللعبة على شاشة التليفون</button>
+<div class="foot">كل لعبة ليها شاشتها. الكود الواحد يفتح نفس اللعبة على التليفون التاني.</div>
+<script>
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+document.getElementById('inst').addEventListener('click',function(){
+  if(dp){dp.prompt();dp=null;return;}
+  alert('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».');
+});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
 </body>
 </html>
