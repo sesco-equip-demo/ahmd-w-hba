@@ -193,7 +193,7 @@
     function hero(title, sub) {
         return '<div class="hero"><div class="balloons"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>' +
             '<div class="frame"><img src="face-both.jpg" alt=""></div>' +
-            '<h1>' + (title || 'بيتنا') + '</h1>' +
+            '<h1>' + (title || 'احمد &amp; هبه') + '</h1>' +
             '<div class="rule"><i></i>🌹<i></i></div>' +
             (sub ? '<div class="sub">' + sub + '</div>' : '') +
             '</div>';
@@ -205,7 +205,7 @@
     }
 
     function screenHome() {
-        return hero('بيتنا', 'لعبة أحمد وهبة') +
+        return hero('احمد &amp; هبه', 'لعبة الأسئلة') +
             '<div class="stack" style="margin-top:14px">' +
             '<button class="btn" data-act="go-online">العبوا أونلاين — كل واحد على موبايله</button>' +
             '<button class="btn gold" data-act="go-local">لعبة على تليفون واحد</button>' +
