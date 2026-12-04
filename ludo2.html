@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لودو — احمد&amp;هبه</title>
+<meta name="theme-color" content="#7C2440">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="احمد&amp;هبه">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face { font-family: BtRuq; src: url('ArefRuqaa-Bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: BtCairo; src: url('Cairo.ttf'); font-weight: 200 900; font-display: swap; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:BtCairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:#FFF8EC;color:#4A2230;min-height:100vh;padding:10px 10px 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wrap{width:100%;max-width:430px;display:flex;flex-direction:column;gap:10px}
+.hub-back{position:fixed;top:10px;left:10px;z-index:99;background:#fff;color:#7C2440;border:2px solid #E7C77B;border-radius:999px;padding:7px 12px;font:700 13px/1 BtCairo,system-ui;text-decoration:none;box-shadow:0 4px 14px rgba(124,36,64,.18)}
+.hero{border-radius:22px;padding:14px 14px 12px;text-align:center;background:radial-gradient(120% 90% at 20% 0%,#E9A0A8 0%,#D4707F 40%,#B8446A 70%,#7C2440 100%);box-shadow:0 12px 30px rgba(124,36,64,.26)}
+.hero h1{font-family:BtRuq,serif;font-size:26px;margin:0;color:#FFF6E6;text-shadow:0 2px 0 rgba(90,20,45,.35)}
+.hero .sub{color:#FFE9C9;font-size:12px;margin-top:4px}
+.hud{display:flex;gap:8px;align-items:stretch}
+.pl{flex:1;background:#fff;border:2px solid #F3DFC6;border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(124,36,64,.08)}
+.pl.on{border-color:#C98A2A;box-shadow:0 0 0 3px rgba(201,138,42,.18)}
+.pl img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #E7C77B}
+.pl .nm{font-weight:800;font-size:13px;color:#7C2440}
+.pl .sc{font-size:11px;color:#8A5B6B}
+.board{position:relative;background:#fff;border:2px solid #F3DFC6;border-radius:22px;padding:6px;box-shadow:0 10px 26px rgba(124,36,64,.10)}
+svg{display:block;width:100%;height:auto;border-radius:16px}
+.cell{fill:#FBEFF1}
+.cell.safe{fill:#FFE9C9}
+.cell.starth{fill:#F6C9D2}
+.cell.starta{fill:#CFE3D6}
+.dot{fill:#E7C77B;opacity:.55}
+.tok{cursor:pointer;transition:transform .12s ease}
+.tok.can{filter:drop-shadow(0 0 3px #C98A2A)}
+.dice{display:flex;gap:10px;align-items:center}
+.roll{flex:1;border:none;border-radius:16px;padding:15px;font:800 16px/1 BtCairo,system-ui;color:#4A2230;background:linear-gradient(160deg,#FFE9C9,#E7C77B);box-shadow:0 8px 20px rgba(201,138,42,.32)}
+.roll:disabled{opacity:.55;box-shadow:none}
+.die{width:56px;height:56px;border-radius:14px;background:#7C2440;color:#FFF6E6;display:grid;place-items:center;font:800 24px/1 BtCairo;box-shadow:0 6px 16px rgba(124,36,64,.3)}
+.note{text-align:center;font-size:12.5px;color:#8A5B6B;min-height:18px}
+.menu{background:#fff;border:2px solid #F3DFC6;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 22px rgba(124,36,64,.10)}
+.btn{border:none;border-radius:16px;padding:15px;font:800 15px/1 BtCairo,system-ui;color:#4A2230;background:linear-gradient(160deg,#FFE9C9,#E7C77B);box-shadow:0 8px 20px rgba(201,138,42,.28)}
+.btn.alt{background:#fff;color:#7C2440;border:2px solid #E7C77B;box-shadow:none}
+.field{width:100%;border:2px solid #F3DFC6;border-radius:14px;padding:13px;font:700 16px/1 BtCairo,system-ui;text-align:center;letter-spacing:2px;color:#7C2440;background:#FFFDF8}
+.code{font:800 22px/1 BtCairo,system-ui;letter-spacing:4px;color:#7C2440;text-align:center;background:#FFF6E6;border:2px dashed #E7C77B;border-radius:14px;padding:12px}
+.small{font-size:12px;color:#8A5B6B;text-align:center;line-height:1.6}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#7C2440;color:#FFF6E6;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:200}
+</style>
+</head>
+<body>
+<a class="hub-back" href="./">→ كل الألعاب</a>
+<div class="wrap" id="wrap"></div>
+<script src="mqtt.min.js"></script>
+<script>
+(function(){
+'use strict';
+var NAME={a:'أحمد',h:'هبة'}, FACE={a:'face-a.jpg',h:'face-h.jpg'};
+var BROKER='wss://broker.emqx.io:8084/mqtt';
+var wrap=document.getElementById('wrap');
+var me=localStorage.getItem('ahwe.me')||null;
+var mode=null, code=null, G=null, net=null, host=false, screen='home', toastMsg=null, toastT=0;
+var RING=[], HOME={a:[],h:[]};
+var START={a:0,h:26}, SAFE={0:1,8:1,13:1,21:1,26:1,34:1,39:1,47:1};
+
+function buildPath(){
+  var T=[[6,1],[6,2],[6,3],[6,4],[6,5],
+         [5,6],[4,6],[3,6],[2,6],[1,6],
+         [0,6],[0,7],[0,8],
+         [1,8],[2,8],[3,8],[4,8],[5,8],
+         [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+         [7,14],[8,14],
+         [8,13],[8,12],[8,11],[8,10],[8,9],
+         [9,8],[10,8],[11,8],[12,8],[13,8],
+         [14,8],[14,7],[14,6],
+         [13,6],[12,6],[11,6],[10,6],[9,6],
+         [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+         [7,0],[6,0]];
+  RING = T.map(function(c){ return [c[1],c[0]]; });
+  HOME.a = [[1,7],[2,7],[3,7],[4,7],[5,7]];
+  HOME.h = [[13,7],[12,7],[11,7],[10,7],[9,7]];
+}
+buildPath();
+
+function blank(c){ return {v:1,code:c||'',phase:'lobby',joined:{a:false,h:false},turn:'h',dice:0,rolled:false,
+  tokens:{a:[0,0,0,0],h:[0,0,0,0]},win:null,last:'',seq:0,ts:Date.now()}; }
+function other(w){return w==='a'?'h':'a';}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(m){toastMsg=m;toastT=Date.now();render();setTimeout(function(){if(Date.now()-toastT>=2200){toastMsg=null;render();}},2400);}
+function genCode(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<8;i++)s+=A[Math.floor(Math.random()*A.length)];return s;}
+
+/* ---------- rules ---------- */
+function homeCount(g,p){return g.tokens[p].filter(function(v){return v===56;}).length;}
+function canMove(g,p,idx,d){
+  var v=g.tokens[p][idx];
+  if(v===56) return false;
+  if(v===0) return d===6;
+  return v+d<=56;
+}
+function ringIndex(p,v){ if(v<1||v>51) return -1; return (START[p]+v-1)%52; }
+function applyMove(g,p,idx,d){
+  var t=g.tokens[p];
+  if(t[idx]===0){ t[idx]=1; }
+  else { t[idx]+=d; }
+  var ri=ringIndex(p,t[idx]);
+  if(ri>=0 && !SAFE[ri]){
+    var o=other(p);
+    for(var k=0;k<4;k++){
+      if(ringIndex(o,g.tokens[o][k])===ri){ g.tokens[o][k]=0; g.last='قصّ '+NAME[o]+'!'; }
+    }
+  }
+  if(t[idx]===56) g.last=NAME[p]+' وصّل توكِن';
+  if(homeCount(g,p)===4){ g.win=p; g.phase='over'; }
+  g.rolled=false; g.dice=0;
+  var again = (d===6);
+  if(!again && g.phase!=='over') g.turn=other(p);
+  g.seq++;
+  return g;
+}
+
+/* ---------- network ---------- */
+function topic(c){return 'ludo2/'+c;}
+function connect(c,cb){
+  var cl=window.mqtt.connect(BROKER,{clientId:'ludo_'+Math.random().toString(36).slice(2,10),clean:true,reconnectPeriod:2500,connectTimeout:10000,keepalive:30});
+  var st={client:cl,ready:false,got:false};
+  cl.on('connect',function(){st.ready=true;cl.subscribe(topic(c),{qos:0});cl.subscribe(topic(c)+'/join',{qos:0});
+    if(!st.beat) st.beat=setInterval(function(){ lbeat(st,c); },1800); render();});
+  cl.on('reconnect',function(){st.ready=false;render();});
+  cl.on('close',function(){st.ready=false;render();});
+  cl.on('error',function(){st.ready=false;render();});
+  cl.on('message',function(t,pl){ try{
+    var raw=pl.toString();
+    if(t.slice(-5)==='/join'){ var j=JSON.parse(raw);
+      if(j&&j.from&&G&&host&&G.code===c){ if(!G.joined[j.from]){G.joined[j.from]=true;G.seq++;} cl.publish(topic(c),JSON.stringify(G),{qos:0,retain:false}); render(); }
+      return; }
+    var g=JSON.parse(raw); if(g&&g.code===c){ st.got=true; G=g; render(); } }catch(e){} });
+  net=st; return st;
+}
+function lbeat(st,c){
+  if(!st.ready||mode!=='online'||code!==c) return;
+  if(host){ if(G&&G.code===c){ G.ts=Date.now(); st.client.publish(topic(c),JSON.stringify(G),{qos:0,retain:false}); } }
+  else if(!st.got){ st.client.publish(topic(c)+'/join',JSON.stringify({from:me}),{qos:0}); }
+}
+function publish(){
+  if(!net||!net.ready||!code||!G) return;
+  net.client.publish(topic(code),JSON.stringify(G),{qos:0,retain:true});
+}
+function save(){ if(G&&mode==='online'){ G.ts=Date.now(); publish(); } else if(G){ localStorage.setItem('ahwe.ludo',JSON.stringify(G)); } }
+
+/* ---------- actions ---------- */
+function roll(){
+  if(!G||G.win) return;
+  if(mode==='online' && G.turn!==me) return;
+  var d=1+Math.floor(Math.random()*6);
+  G.dice=d; G.rolled=true; G.last='';
+  var p=G.turn, movable=[];
+  for(var i=0;i<4;i++) if(canMove(G,p,i,d)) movable.push(i);
+  if(!movable.length){ G.rolled=false; G.dice=0; G.turn=other(p); G.last=NAME[p]+' مالوش حركة'; G.seq++; save(); render(); return; }
+  save(); render();
+  if(movable.length===1){ setTimeout(function(){ move(movable[0]); },450); }
+}
+function move(idx){
+  if(!G||!G.rolled||G.win) return;
+  if(mode==='online' && G.turn!==me) return;
+  if(!canMove(G,G.turn,idx,G.dice)){ toast('التوكن ده مش بيتحرك'); return; }
+  applyMove(G,G.turn,idx,G.dice);
+  save(); render();
+}
+
+/* ---------- render ---------- */
+function tokPos(p,v){
+  if(v===0) return null;
+  if(v<=51){ var c=RING[(START[p]+v-1)%52]; return [c[0]+0.5,c[1]+0.5]; }
+  var h=HOME[p][v-52]; return [h[0]+0.5,h[1]+0.5];
+}
+function yardPos(p,k){
+  var base = p==='a' ? [1.4,1.4] : [10.4,10.4];
+  var dx=(k%2)*2.4, dy=Math.floor(k/2)*2.4;
+  return [base[0]+dx,base[1]+dy];
+}
+function boardSVG(){
+  var s='<svg viewBox="-0.4 -0.4 15.8 15.8" xmlns="http://www.w3.org/2000/svg">';
+  s+='<rect x="-0.4" y="-0.4" width="15.8" height="15.8" rx="1" fill="#FFFDF8"/>';
+  var yard={a:['#EFF6F0','#5E9E7E'],h:['#FBEFF1','#D4707F']};
+  var yb={a:[0,0],h:[9,9]};
+  ['a','h'].forEach(function(p){
+    var o=yb[p];
+    s+='<rect x="'+o[0]+'" y="'+o[1]+'" width="6" height="6" rx="0.6" fill="'+yard[p][0]+'" stroke="'+yard[p][1]+'" stroke-width="0.16"/>';
+    s+='<rect x="'+(o[0]+1.1)+'" y="'+(o[1]+1.1)+'" width="3.8" height="3.8" rx="0.4" fill="#fff" stroke="'+yard[p][1]+'" stroke-width="0.08" stroke-dasharray="0.3 0.22"/>';
+  });
+  RING.forEach(function(c,i){
+    var cls='cell';
+    if(SAFE[i]) cls+=' safe';
+    s+='<rect class="'+cls+'" x="'+c[0]+'" y="'+c[1]+'" width="1" height="1" stroke="#EAD9DC" stroke-width="0.05"/>';
+    if(SAFE[i]) s+='<text x="'+(c[0]+0.5)+'" y="'+(c[1]+0.66)+'" text-anchor="middle" font-size="0.6" fill="#C98A2A">★</text>';
+  });
+  HOME.a.forEach(function(c){ s+='<rect x="'+c[0]+'" y="'+c[1]+'" width="1" height="1" fill="#CFE3D6" stroke="#EAD9DC" stroke-width="0.05"/>'; });
+  HOME.h.forEach(function(c){ s+='<rect x="'+c[0]+'" y="'+c[1]+'" width="1" height="1" fill="#F6C9D2" stroke="#EAD9DC" stroke-width="0.05"/>'; });
+  s+='<rect x="6" y="6" width="3" height="3" fill="#FFF6E6" stroke="#E7C77B" stroke-width="0.1"/>';
+  s+='<path d="M6 6 L9 9 L6 9 Z" fill="#F6C9D2"/><path d="M9 6 L9 9 L6 6 Z" fill="#CFE3D6"/>';
+  s+='<text x="7.5" y="7.85" text-anchor="middle" font-size="0.75" fill="#7C2440" font-family="BtCairo,sans-serif" font-weight="800">بيت</text>';
+  var movable=[];
+  if(G&&G.rolled&&!G.win&&(mode!=='online'||G.turn===me)) for(var i=0;i<4;i++) if(canMove(G,G.turn,i,G.dice)) movable.push(i);
+  ['h','a'].forEach(function(p){
+    for(var k=0;k<4;k++){
+      var v=G?G.tokens[p][k]:0, pos=tokPos(p,v)||yardPos(p,k);
+      var can=(p===G.turn&&movable.indexOf(k)>=0);
+      s+='<g class="tok'+(can?' can':'')+'" data-p="'+p+'" data-k="'+k+'">'+
+         '<circle cx="'+pos[0]+'" cy="'+pos[1]+'" r="0.4" fill="'+yard[p][1]+'" stroke="#fff" stroke-width="0.1"/>'+
+         '<text x="'+pos[0]+'" y="'+(pos[1]+0.15)+'" text-anchor="middle" font-size="0.46" fill="#fff" font-family="BtCairo,sans-serif" font-weight="800">'+(p==='h'?'ه':'أ')+'</text></g>';
+    }
+  });
+  s+='</svg>';
+  return s;
+}
+function hudHTML(){
+  function pl(p){
+    var on = G && G.turn===p && !G.win;
+    return '<div class="pl'+(on?' on':'')+'"><img src="'+FACE[p]+'" alt=""><div><div class="nm">'+NAME[p]+'</div>'+
+      '<div class="sc">'+(G?homeCount(G,p):0)+' / 4 في البيت</div></div></div>';
+  }
+  return '<div class="hud">'+pl('h')+pl('a')+'</div>';
+}
+function render(){
+  var html='';
+  if(screen==='who'){ html=whoHTML(); }
+  else if(screen==='home'){ html=homeHTML(); }
+  else if(screen==='menu'){ html=menuHTML(); }
+  else if(screen==='join'){ html=joinHTML(); }
+  else { html=gameHTML(); }
+  wrap.innerHTML=html+(toastMsg?'<div class="toast">'+esc(toastMsg)+'</div>':'');
+  var svg=wrap.querySelector('svg');
+  if(svg){ svg.addEventListener('click',function(e){
+    var g=e.target.closest?e.target.closest('.tok'):null;
+    if(!g) return;
+    var p=g.getAttribute('data-p'), k=+g.getAttribute('data-k');
+    if(mode==='online'&&p!==me){ toast('ده توكن '+NAME[p]); return; }
+    if(p!==G.turn){ toast('الدور على '+NAME[G.turn]); return; }
+    move(k);
+  }); }
+  var r=wrap.querySelector('#rollBtn'); if(r) r.addEventListener('click',roll);
+  bindMenu();
+}
+function homeHTML(){
+  return '<div class="hero"><h1>لودو — احمد &amp; هبه</h1><div class="sub">طقمين، زهر، وأول واحد يوصّل الأربعة للبيت</div></div>'+
+    '<div class="menu">'+
+    '<button class="btn" id="mOnline">العبوا أونلاين — كل واحد على موبايله</button>'+
+    '<button class="btn alt" id="mLocal">لعبة على تليفون واحد</button>'+
+    '<div class="small">القواعد: تطلع التوكن بـ6، الزهر 6 يديك دور تاني، الوقوف على توكن الخصم يرجّعه، وأول واحد يوصّل 4 توكِنات يفوز.</div></div>';
+}
+function whoHTML(){
+  return '<div class="hero"><h1>انت مين؟</h1><div class="sub">اختار عشان نعرف دورك</div></div>'+
+    '<div class="menu"><button class="btn" id="mWhoH">أنا هبة</button>'+
+    '<button class="btn alt" id="mWhoA">أنا أحمد</button></div>';
+}
+function menuHTML(){
+  return '<div class="hero"><h1>أونلاين</h1><div class="sub">اعمل كود وابعته، أو اكتب كود جالك</div></div>'+
+   '<div class="menu"><button class="btn" id="mCreate">اعمل غرفة جديدة</button>'+
+   '<input class="field" id="codeIn" maxlength="8" placeholder="الكود">'+
+   '<button class="btn alt" id="mJoin">دخول بالكود</button>'+
+   '<div class="small">الكود 8 حروف. اللعبة مش بتبدأ غير لما الاتنين يدخلوا.</div></div>';
+}
+function joinHTML(){
+  return '<div class="hero"><h1>الغرفة</h1><div class="sub">ابعت الكود لشريكك</div></div>'+
+   '<div class="menu"><div class="code">'+(code||'')+'</div>'+
+   '<button class="btn" id="mCopy">انسخ الكود</button>'+
+   '<div class="small">'+(net&&net.ready?'متصل — مستنيين الطرف التاني':'بنتصل...')+'</div>'+
+   '<button class="btn alt" id="mStart">ابدأ اللعبة</button></div>';
+}
+function gameHTML(){
+  var turnTxt = G.win ? ('مبروك '+NAME[G.win]+'! كسب اللودو 🎉') : ('دور '+NAME[G.turn]+(mode==='online'&&G.turn!==me?' (مش دورك)':''));
+  return '<div class="hero"><h1>لودو</h1><div class="sub">'+(code?('كود '+code):'لعبة على تليفون واحد')+'</div></div>'+
+    hudHTML()+
+    '<div class="board">'+boardSVG()+'</div>'+
+    '<div class="note">'+esc(G.last||turnTxt)+'</div>'+
+    '<div class="dice"><div class="die">'+(G.dice||'؟')+'</div>'+
+    '<button class="roll" id="rollBtn"'+((mode==='online'&&G.turn!==me)||G.win?' disabled':'')+'>'+(G.rolled?'اختار التوكن':'ارمي الزهر')+'</button></div>'+
+    (G.win?'<div class="menu"><button class="btn" id="mAgain">لعبة جديدة</button></div>':'');
+}
+function bindMenu(){
+  function on(id,fn){ var el=wrap.querySelector('#'+id); if(el) el.addEventListener('click',fn); }
+  on('mWhoH',function(){ me='h'; localStorage.setItem('ahwe.me','h'); screen='home'; render(); });
+  on('mWhoA',function(){ me='a'; localStorage.setItem('ahwe.me','a'); screen='home'; render(); });
+  on('mOnline',function(){ mode='online'; screen='menu'; render(); });
+  on('mLocal',function(){ mode='local'; code=null; G=blank(''); G.phase='play'; G.joined={a:true,h:true}; screen='game'; save(); render(); });
+  on('mCreate',function(){ mode='online'; host=true; code=genCode(); G=blank(code); G.joined[me||'h']=true; connect(code); save(); screen='join'; render(); });
+  on('mJoin',function(){
+    var v=(wrap.querySelector('#codeIn')||{}).value||''; v=v.trim().toUpperCase();
+    if(v.length<6){ toast('اكتب الكود صح'); return; }
+    mode='online'; host=false; code=v; G=blank(v); G.joined[me||'h']=true; connect(v); save(); screen='join'; render();
+  });
+  on('mCopy',function(){ if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){toast('اتنسخ');}); });
+  on('mStart',function(){ if(!G) G=blank(code); G.phase='play'; G.joined={a:true,h:true}; G.turn='h'; save(); screen='game'; render(); });
+  on('mAgain',function(){ G=blank(code); G.phase= mode==='local'?'play':'lobby'; G.joined={a:true,h:true}; save(); screen='game'; render(); });
+}
+/* who am I */
+if(!me) screen='who';
+var qs=new URLSearchParams(location.search);
+var qcode=(qs.get('room')||'').trim().toUpperCase();
+if(qcode){ mode='online'; host=false; code=qcode; G=blank(qcode); G.joined[me]=true; connect(qcode); save(); screen='join'; }
+render();
+window.addEventListener('beforeunload',save);
+})();
+</script>
+</body>
+</html>
