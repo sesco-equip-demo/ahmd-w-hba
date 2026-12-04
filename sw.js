@@ -1,4 +1,4 @@
-const CACHE = 'ahwe-v6';
+const CACHE = 'ahwe-v7';
 const ASSETS = ['./','./index.html','./board.html','./cards.html','./ludo.html','./style.css','./app.js','./questions.js','./mqtt.min.js','./manifest.webmanifest',
   './Cairo.ttf','./ArefRuqaa-Bold.ttf','./icon-192.png','./icon-512.png','./maskable-512.png',
   './face-a.jpg','./face-h.jpg','./face-both.jpg'];
