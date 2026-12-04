@@ -13,6 +13,7 @@
     var code = null;
     var G = null;
     var net = null;
+    var host = false;
     var screen = 'home';
     var busy = false;
     var toastMsg = null, toastT = 0;
@@ -51,19 +52,44 @@
             clientId: 'ahwe_' + Math.random().toString(36).slice(2, 10),
             clean: true, reconnectPeriod: 2500, connectTimeout: 10000, keepalive: 30
         });
-        var st = { client: client, ready: false, last: 0 };
-        client.on('connect', function () { st.ready = true; client.subscribe(topic(c), { qos: 0 }); render(); });
+        var st = { client: client, ready: false, last: 0, got: false };
+        client.on('connect', function () {
+            st.ready = true;
+            client.subscribe(topic(c), { qos: 0 });
+            client.subscribe(topic(c) + '/join', { qos: 0 });
+            if (!st.beat) st.beat = setInterval(function () { beat(st, c); }, 1800);
+            render();
+        });
         client.on('reconnect', function () { st.ready = false; render(); });
         client.on('close', function () { st.ready = false; render(); });
         client.on('error', function () { st.ready = false; render(); });
         client.on('message', function (t, payload) {
             try {
-                var s = JSON.parse(payload.toString());
+                var raw = payload.toString();
+                if (t.slice(-5) === '/join') {
+                    var j = JSON.parse(raw);
+                    if (j && j.from && G && host && G.code === c) {
+                        if (!G.joined[j.from]) { G.joined[j.from] = true; G.seq++; }
+                        st.client.publish(topic(c), JSON.stringify(G), { qos: 0, retain: false });
+                        render();
+                    }
+                    return;
+                }
+                var s = JSON.parse(raw);
                 if (!s || s.v !== 2) return;
+                st.got = true;
                 onState(s);
             } catch (e) { }
         });
         return st;
+    }
+    function beat(st, c) {
+        if (!st.ready || mode !== 'online' || code !== c) return;
+        if (host) {
+            if (G && G.code === c) { G.ts = Date.now(); st.client.publish(topic(c), JSON.stringify(G), { qos: 0, retain: false }); }
+        } else if (!st.got) {
+            st.client.publish(topic(c) + '/join', JSON.stringify({ from: me }), { qos: 0 });
+        }
     }
     function publish() {
         if (mode !== 'online' || !net || !G) return;
@@ -91,14 +117,14 @@
         screen = 'game'; render();
     }
     function createRoom() {
-        mode = 'online'; code = genCode();
+        mode = 'online'; host = true; code = genCode();
         G = blank(code); G.joined[me] = true; G.seq = 1;
         net = connect(code, onRemote);
         screen = 'lobby';
         publish(); render();
     }
     function joinRoom(c) {
-        mode = 'online'; code = c.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        mode = 'online'; host = false; code = c.toUpperCase().replace(/[^A-Z0-9]/g, '');
         G = null; screen = 'lobby';
         net = connect(code, onRemote);
         render();
