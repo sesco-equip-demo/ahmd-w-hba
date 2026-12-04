@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#7C2440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -110,11 +110,12 @@ function hubHTML(){
     '<div class="tag">ثلاث ألعاب — نفس الكود، تليفونين</div></div>'+
     (me?'<div class="who"><span>بتلعب باسم <b>'+NAME[me]+'</b></span><button id="logout">تغيير الحساب</button></div>':'')+
     '<div class="games">'+
-    tile('cards.html','💌','الكروت','كروت أسئلة، تسأل وتجاوب وتعدّ النقط')+
+    tile('cards-online.html','💌','الكروت','كروت أسئلة، تسأل وتجاوب وتعدّ النقط')+
     tile('board.html','🎲','سلم وثعبان','جاوب صح وتقدّم، أول واحد يوصل 100')+
     tile('ludo.html','🎯','لودو','طقمين، زهر، وأول واحد يوصّل الأربعة')+
     '</div>'+
     '<button class="install" id="inst">ثبّت اللعبة على شاشة التليفون</button>'+
+    ((isiOS()&&!standalone())?'<div class="foot">آيفون: دوس زر المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية».</div>':'')+
     '<div class="foot">كل لعبة ليها شاشتها. الكود الواحد يفتح نفس اللعبة على التليفون التاني.</div>';
 }
 function tile(href,ico,tt,ds){
@@ -144,8 +145,15 @@ function bind(){
   });
   if((el=app.querySelector('#switchUser'))) el.addEventListener('click',function(){ view='hub'; pick=null; render(); });
   if((el=app.querySelector('#logout'))) el.addEventListener('click',function(){ localStorage.removeItem('ahwe.me'); pick=null; render(); });
-  if((el=app.querySelector('#inst'))) el.addEventListener('click',function(){ if(dp){dp.prompt();dp=null;return;} alert('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».'); });
+  if((el=app.querySelector('#inst'))) el.addEventListener('click',function(){
+    if(dp){dp.prompt();dp=null;return;}
+    if(standalone()){ alert('اللعبة متثبتة خلاص على الشاشة الرئيسية.'); return; }
+    if(isiOS()){ alert('على الآيفون: دوس زر المشاركة ⬆️ تحت، وبعدين اختار «إضافة إلى الشاشة الرئيسية».'); return; }
+    alert('من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+  });
 }
+function isiOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+function standalone(){ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }
 var dp=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
